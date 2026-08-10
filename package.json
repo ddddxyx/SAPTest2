@@ -1,0 +1,29 @@
+{
+  "name": "visual-stateful-testing-platform",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev": "concurrently -n api,web,demo -c cyan,magenta,yellow \"pnpm --filter @visual-test/api dev\" \"pnpm --filter @visual-test/web dev\" \"pnpm --filter @visual-test/demo-target dev\"",
+    "build": "pnpm -r build",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "pnpm --filter @visual-test/shared build && pnpm --filter @visual-test/core build && pnpm -r typecheck",
+    "test": "vitest run",
+    "db:setup": "tsx packages/core/src/persistence/bootstrap.ts",
+    "db:migrate": "tsx packages/core/src/persistence/migrate.ts",
+    "model:verify": "tsx scripts/model-verify.ts",
+    "smoke:midscene": "tsx scripts/midscene-smoke.ts",
+    "browser:install": "pnpm --filter @visual-test/core browser:install"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/node": "^24.3.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.35.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.42.0",
+    "vitest": "^3.2.4"
+  }
+}
